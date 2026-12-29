@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+<style>@keyframes jump { 0% {x:0px} 100% {x:96px} }</style>
+<rect y="12" width="30" height="40" fill="#258bd1" style="animation: jump 1s steps(4, end) 250ms 2 both"/>
+</svg>

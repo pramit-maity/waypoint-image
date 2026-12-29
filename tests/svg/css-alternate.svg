@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+<style>
+@keyframes slide { from {transform:translateX(0)} to {transform:translateX(80px)} }
+@keyframes tint {0%,100%{fill:#ff6000}50%{fill:#3070ff}}
+g > .box { animation: slide 1s linear -250ms infinite alternate, tint 1s ease-in-out infinite }
+</style>
+<g><rect class="box" x="8" y="12" width="32" height="40"/></g>
+</svg>

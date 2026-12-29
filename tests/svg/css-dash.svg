@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+<style>
+@keyframes draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+.pen {stroke-dasharray:1; animation:draw 1s cubic-bezier(.42,0,.58,1) both}
+</style>
+<path class="pen" d="M10 48 Q45 6 74 24 T118 32" pathLength="1" fill="none" stroke="#259ed5" stroke-width="8" stroke-linecap="round"/>
+</svg>

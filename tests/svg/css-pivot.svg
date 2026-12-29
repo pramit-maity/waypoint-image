@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+<style>
+@keyframes spin { from {transform:rotate(0turn)} to {transform:rotate(1turn)} }
+#tile {transform-box:fill-box; transform-origin:center;animation-name:spin;animation-duration:2s;animation-timing-function:linear;animation-iteration-count:infinite}
+</style><rect id="tile" x="54" y="25" width="50" height="14" fill="#f64765"/>
+</svg>
