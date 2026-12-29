@@ -1,6 +1,6 @@
 ![Waypoint Image decoder · component 05 · 0.5.0 · Encoded bytes → Decode worker → First frame](media/route.svg)
 
-[Waypoint Browser](https://github.com/pramit-maity/waypoint-browser)  ·  [Where this fits](https://github.com/pramit-maity/waypoint-browser/tree/v0.5.0/components/browser-image)  ·  [Source](src/worker.rs)  ·  [Try it](#try-it)
+[Waypoint Browser](https://github.com/pramit-maity/waypoint-browser)  ·  [Where this fits](https://github.com/pramit-maity/waypoint-browser/tree/main/components/browser-image)  ·  [Source](src/worker.rs)  ·  [Why Rust](#why-rust)  ·  [Try it](#try-it)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
 
 # Image decoder
 
@@ -9,6 +9,18 @@
 ![Reference image supplied with the decoder examples](examples/expected.png)
 
 *Reference image supplied with the decoder examples.*
+
+## Why Rust
+
+**How much memory should a single picture be allowed to use?**
+
+An image can have a small file size and enormous pixel dimensions. [`Limits`](src/lib.rs) gives input bytes, dimensions, pixel count, frame count and retained output bytes separate budgets. The decoder reports a limit violation separately from an invalid or unsupported file.
+
+The [worker](src/worker.rs) receives a bounded message and returns owned frame data. Most of the crate denies unsafe Rust. The AV1 and operating-system adapters explicitly allow it, giving reviewers concrete places to check the low-level interfaces.
+
+### Why it matters
+
+The host can stop a worker that runs too long. A page can display the decoded frame after the worker exits because the host owns the returned data.
 
 ## Try it
 
@@ -22,10 +34,6 @@ Inspect the PNG, then run `cargo run --locked --bin imgdecode -- --self-test` to
 
 Run the library tests with `cargo test --locked --lib`.
 
-## Why Rust here
-
-Rust slices carry lengths into the decoders. Owned pixel buffers make it clear which stage can modify a frame. The separate process gives the host a way to stop work that exceeds its budget.
-
 ## Limits in 0.5.0
 
 The browser displays the first frame in SDR. The standalone decoder includes animation, SVG timeline and HDR conversion tools. Those capabilities do not give the desktop continuous playback or HDR output. Process isolation remains limited.
@@ -34,6 +42,14 @@ The browser displays the first frame in SDR. The standalone decoder includes ani
 
 Start with [`src/worker.rs`](src/worker.rs) and [`src/motion.rs`](src/motion.rs). The [original component guide](COMPONENT.md) preserves earlier examples and verification notes. Its references to bundled executables and previous version numbers describe the earlier distribution. This repository contains source.
 
-**AI-assisted development** · Waypoint used AI assistance for implementation, integration and documentation. This component is the `v0.5.0` snapshot of the matching folder in the browser repository.
+## Contributing
+
+Contributions are welcome. Add a tiny fixture with an oversized dimension and assert that the decoder reports a limit error. Avoid allocating an oversized image to construct the test.
+
+[Contribution guide](CONTRIBUTING.md) · [Report an issue](https://github.com/pramit-maity/waypoint-image/issues) · [License](LICENSE)
+
+**[Waypoint Community License 1.0](LICENSE)** · You can build, modify, contribute and share original Waypoint code for free with credit. Identify your changes and keep the license. Selling copies or including them in a paid product requires separate written permission. You may only claim authorship of your own work. This is a source-available license. Separate licenses continue to govern third-party material.
+
+See this component in the [Waypoint 0.5.0 source tree](https://github.com/pramit-maity/waypoint-browser/tree/main/components/browser-image).
 
 [← Text and fonts](https://github.com/pramit-maity/waypoint-text)  ·  [All twelve components](https://github.com/pramit-maity/waypoint-browser#components)  ·  [Page layout →](https://github.com/pramit-maity/waypoint-layout)
