@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+<defs><path id="route" d="M12 46 Q28 4 70 24 T116 35"/></defs>
+<path fill="#31be95" d="M-8 -5 L10 0 L-8 5Z"><animateMotion dur="2s" rotate="auto" repeatCount="indefinite"><mpath href="#route"/></animateMotion></path>
+</svg>

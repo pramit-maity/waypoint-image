@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+<style>@keyframes roll {
+ from { translate:0px 0px; rotate:0deg; scale:1 }
+ to { translate:64px 0px; rotate:180deg; scale:1.5 }
+}
+rect{transform-origin:center;transform-box:fill-box;animation:roll 1s linear infinite alternate}
+</style>
+<rect x="16" y="24" width="32" height="16" fill="#ff9900"/>
+</svg>

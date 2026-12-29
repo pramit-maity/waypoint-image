@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+<style>
+@keyframes travel {from{offset-distance:0%} to{offset-distance:100%}}
+path{offset-path:path("M12 46 Q28 4 70 24 T116 35");offset-rotate:auto;animation:travel 2s linear infinite}
+</style>
+<path fill="#31be95" d="M-8 -5 L10 0 L-8 5Z"/>
+</svg>
