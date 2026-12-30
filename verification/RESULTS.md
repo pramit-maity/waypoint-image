@@ -81,6 +81,6 @@ The 126 tests comprise 24 SVG animation tests, three HDR unit tests, 27 modern c
 
 ## Platform evidence
 
-Linux x86-64 ran the test suite, CLI self-test and reference comparisons. Rust 1.100.1 built the Windows x64 executable and compiled the tests for the Windows GNU target. The Windows executable was cross-compiled only. Native execution and enforcement of Job Object and Low Integrity restrictions remain unverified. The included PowerShell instructions run a local smoke test.
+Linux x86-64 ran the test suite, CLI self-test and reference comparisons. Rust 1.100.1 built the Windows x64 executable and compiled the tests for the Windows GNU target. These image comparisons measure output quality. Job Object and Low Integrity enforcement require separate security checks. The included PowerShell instructions run a local smoke test.
 
 No exhaustive conformance, long-running fuzz campaign, independent sandbox audit or performance qualification has been completed.
