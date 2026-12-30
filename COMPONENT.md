@@ -235,4 +235,4 @@ The application, library, examples and tests are written in Rust. Image codecs i
 
 Use the library and executable from the same release. Version 0.4 changes the private worker arguments and adds fields to Options. If updating a struct literal, prefer `..Options::default()` for optional fields.
 
-The CLI and tests ran on Linux x86-64. The Windows x64 executable and tests were cross-compiled for `x86_64-pc-windows-gnu`. Native Windows execution remains unverified. Third-party credits are in `notices/THIRD-PARTY.txt` and `fonts/LICENSE.txt`.
+The CLI and tests ran on Linux x86-64. The Windows x64 executable and tests were cross-compiled for `x86_64-pc-windows-gnu`. Third-party credits are in `notices/THIRD-PARTY.txt` and `fonts/LICENSE.txt`.
