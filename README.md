@@ -1,8 +1,12 @@
-![Waypoint Image decoder · component 05 · 0.5.0 · Encoded bytes → Decode worker → First frame](media/route.svg)
+![Waypoint Image decoder · component 05 · 0.6.0 · Encoded bytes → Decode worker → First frame](media/route.svg)
 
-[Waypoint Browser](https://github.com/pramit-maity/waypoint-browser)  ·  [Where this fits](https://github.com/pramit-maity/waypoint-browser/tree/main/components/browser-image)  ·  [Source](src/worker.rs)  ·  [Why Rust](#why-rust)  ·  [Try it](#try-it)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
+[Waypoint Browser](https://github.com/pramit-maity/waypoint-browser)  ·  [Where this fits](https://github.com/pramit-maity/waypoint-browser/tree/0.8.0/components/browser-image)  ·  [Source](src/worker.rs)  ·  [Why Rust](#why-rust)  ·  [Try it](#try-it)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
 
 # Image decoder
+
+**[Release 0.6.0](https://github.com/pramit-maity/waypoint-image/releases/tag/0.6.0)** · [Windows setup](https://github.com/pramit-maity/waypoint-image/releases/download/0.6.0/waypoint-image-0.6.0-Setup-x64.exe) · [Linux package](https://github.com/pramit-maity/waypoint-image/releases/download/0.6.0/waypoint-image-0.6.0-amd64.deb) · [Source](https://github.com/pramit-maity/waypoint-image/releases/download/0.6.0/waypoint-image-0.6.0-source.zip)
+
+The worker isolation code now supports separate CPU budgets for still images and sequential media frames. The existing image CLI keeps its original role. Video playback requires the desktop media worker.
 
 **Decode images in a separate worker.** When a page needs an image, the host sends bytes and decode options to a worker. The worker returns a bounded frame. The desktop bridge converts that result to PNG for the page painter.
 
@@ -34,7 +38,7 @@ Inspect the PNG, then run `cargo run --locked --bin imgdecode -- --self-test` to
 
 Run the library tests with `cargo test --locked --lib`.
 
-## Limits in 0.5.0
+## Limits in 0.6.0
 
 The browser displays the first frame in SDR. The standalone decoder includes animation, SVG timeline and HDR conversion tools. Those capabilities do not give the desktop continuous playback or HDR output. Process isolation remains limited.
 
@@ -50,6 +54,6 @@ Contributions are welcome. Add a tiny fixture with an oversized dimension and as
 
 **[Waypoint Community License 1.0](LICENSE)** · You can build, modify, contribute and share original Waypoint code for free with credit. Identify your changes and keep the license. Selling copies or including them in a paid product requires separate written permission. You may only claim authorship of your own work. This is a source-available license. Separate licenses continue to govern third-party material.
 
-See this component in the [Waypoint 0.5.0 source tree](https://github.com/pramit-maity/waypoint-browser/tree/main/components/browser-image).
+See this component in the [Waypoint 0.8.0 source tree](https://github.com/pramit-maity/waypoint-browser/tree/0.8.0/components/browser-image).
 
 [← Text and fonts](https://github.com/pramit-maity/waypoint-text)  ·  [All twelve components](https://github.com/pramit-maity/waypoint-browser#components)  ·  [Page layout →](https://github.com/pramit-maity/waypoint-layout)

@@ -8,7 +8,7 @@ use std::{
     process::ExitCode,
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
-const HELP: &str = r#"imgdecode 0.5.0    Browser component 5
+const HELP: &str = r#"imgdecode 0.6.0    Browser component 5
 
   imgdecode --self-test
   imgdecode --demo --png sample.png

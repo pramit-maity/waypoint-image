@@ -68,7 +68,7 @@ fn check_options(o: Options) -> Result<()> {
 }
 #[doc(hidden)]
 pub fn worker_main(preview: bool) -> Result<()> {
-    let isolation = platform::restrict()?;
+    let isolation = platform::restrict(15)?;
     let mut r = io::stdin().lock();
     let mut w = io::stdout().lock();
     let opts: Options = get(&mut r)?;
@@ -261,11 +261,11 @@ mod platform {
     pub(super) fn attach(_: &std::process::Child) -> Result<Control> {
         Ok(Control)
     }
-    pub(super) fn restrict() -> Result<Isolation> {
+    pub(super) fn restrict(_cpu_seconds: u64) -> Result<Isolation> {
         use libc::*;
         for (resource, limit) in [
             (RLIMIT_AS, 1024u64 << 20),
-            (RLIMIT_CPU, 15),
+            (RLIMIT_CPU, _cpu_seconds),
             (RLIMIT_CORE, 0),
             (RLIMIT_FSIZE, 0),
         ] {
@@ -381,7 +381,7 @@ mod platform {
             Ok(job)
         }
     }
-    pub(super) fn restrict() -> Result<Isolation> {
+    pub(super) fn restrict(_cpu_seconds: u64) -> Result<Isolation> {
         // SAFETY: the SID buffer is u32-aligned, owned here and large enough
         // for any Windows SID. The process token is closed by Owned on exit.
         unsafe {
@@ -419,7 +419,18 @@ mod platform {
     pub(super) fn attach(_: &std::process::Child) -> Result<Control> {
         Ok(Control)
     }
-    pub(super) fn restrict() -> Result<Isolation> {
+    pub(super) fn restrict(_cpu_seconds: u64) -> Result<Isolation> {
         Ok(Isolation::Process)
     }
+}
+
+/// Media uses the same process policy, with a longer CPU budget for sequential frames.
+/// Call in the worker before receiving any untrusted input.
+pub fn restrict_media() -> Result<Isolation> {
+    platform::restrict(120)
+}
+
+/// Keep the process guard alive until the child has exited.
+pub fn attach_media(child: &std::process::Child) -> Result<impl Sized + use<>> {
+    platform::attach(child)
 }
